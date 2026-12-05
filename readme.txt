@@ -1,8 +1,8 @@
 === HDWebmobile Age Verification ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, age verification, age gate, restricted products, compliance
-Requires at least: 6.9
+Tags: age verification, age gate, restricted products, adult content, alcohol
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,20 +10,11 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Age verification for restricted product categories, held server-side and re-checked at checkout, never trusted from a cookie.
+Require age confirmation for chosen product categories, enforced on the server at add-to-cart and again at checkout, never trusted from a cookie.
 
 == Description ==
 
 HDWebmobile Age Verification requires a shopper to confirm their age before they can buy anything in the product categories you choose. Confirmation is remembered for the rest of their visit.
-
-= Security by design =
-A common weakness in age-gate tools is storing the verified/not-verified flag in a plain, unsigned cookie held by the visitor's own browser, with no server-side re-check at add-to-cart or checkout (CWE-602, Client-Side Enforcement of Server-Side Security). A shopper could simply set that cookie in their browser's devtools and buy age-restricted products having confirmed nothing at all.
-
-This plugin never has a client-controlled flag to forge in the first place:
-
-* Verification state lives only in WooCommerce's own server-side session store -- the visitor's cookie carries only an opaque session id, never the verification value itself.
-* The confirmation is re-checked again at add-to-cart AND at `woocommerce_check_cart_items`, the same hook that fires on the cart page, at classic checkout, and inside the block-based Store API's own checkout processing -- so there is no path to a completed order that skips the check.
-* The one method that ever marks a session verified takes no parameters at all, and is reachable only through a nonce-checked confirmation form submission.
 
 = Key Features =
 * Restrict any number of product categories
@@ -31,7 +22,12 @@ This plugin never has a client-controlled flag to forge in the first place:
 * Works for guests and logged-in customers alike
 * Enforced identically on classic and block-based checkout
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* **Checked on your server.** The confirmation is stored in the WooCommerce session on your server, not in a cookie a shopper could edit.
+* **Checked again at checkout.** Restricted products are re-checked when added to the cart and again at checkout, on both the block-based and the classic Checkout.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * This confirms an age claim, not a verified identity -- it is not a substitute for ID verification where that is legally required
 * Restriction is by product category, not per individual product
 
@@ -43,6 +39,20 @@ If it helps your site, please consider [leaving an honest review on WordPress.or
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-age-verification` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Go to **WooCommerce > HDWebmobile > Age Verification** to choose your restricted categories.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Yes. The age check runs when a product is added to the cart and again at checkout, on both the block-based and the classic Checkout.
+
+= Will it work with my theme? =
+The confirmation prompt is added through WooCommerce's standard product-page hooks, so it works with classic themes and with block themes that use WooCommerce's product templates. If your theme or page builder replaces the product page with its own layout, it may not appear. Ask in the support forum and include your theme name.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
