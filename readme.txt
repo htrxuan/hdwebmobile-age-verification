@@ -5,7 +5,7 @@ Tags: age verification, age gate, restricted products, adult content, alcohol
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -73,5 +73,13 @@ Visiting a restricted product shows a confirmation prompt in place of the Add to
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: on block themes the age notice now takes the place of the Add to cart section instead of appearing far down the page next to a working-looking button.
+
 = 1.0.0 =
 * Initial release: category-based age verification, stored server-side and re-checked at every checkout path.
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+The age notice now replaces Add to cart on block themes.

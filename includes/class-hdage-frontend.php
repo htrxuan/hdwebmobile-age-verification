@@ -84,7 +84,11 @@ final class HDAGE_Frontend
      */
     public function render_prompt()
     {
-        global $product;
+        global $product, $_wp_current_template_content;
+        // Block themes: the notice takes the add to cart block's place in block_fallback() instead.
+        if (wp_is_block_theme() && false !== strpos((string) $_wp_current_template_content, 'wp:woocommerce/add-to-cart-')) {
+            return;
+        }
         if (self::$prompt_done || !$product instanceof \WC_Product) {
             return;
         }
@@ -99,14 +103,14 @@ final class HDAGE_Frontend
     public function block_fallback($block_content, $block)
     {
         $name = is_array($block) && isset($block['blockName']) ? $block['blockName'] : '';
-        if ('woocommerce/add-to-cart-form' !== $name || !is_singular('product')) {
+        if (!in_array($name, array('woocommerce/add-to-cart-form', 'woocommerce/add-to-cart-with-options'), true) || !is_singular('product')) {
             return $block_content;
         }
         if (self::$prompt_done) {
             return $block_content;
         }
-        global $product;
-        if (!$product instanceof \WC_Product || !HDAGE_Repository::is_product_restricted($product->get_id()) || HDAGE_Repository::is_verified()) {
+        $item = wc_get_product(get_queried_object_id());
+        if (!$item || !HDAGE_Repository::is_product_restricted($item->get_id()) || HDAGE_Repository::is_verified()) {
             return $block_content;
         }
         self::$prompt_done = true;
